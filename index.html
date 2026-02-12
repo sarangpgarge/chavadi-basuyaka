@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chavadi Basuyaka Split</title>
+    <title> चावडी बसुयात का आज ? Split</title>
     <meta name="theme-color" content="#2e7d32">
     <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkNoYXZhZGkgU3BsaXQiLAogICJzaG9ydF9uYW1lIjogIkNoYXZhZGkiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y0Zjc2NiIsCiAgInRoZW1lX2NvbG9yIjogIiMyZTdkMzIiCn0=">
     
@@ -212,30 +212,30 @@
 </head>
 <body>
     <div class="container">
-        <h1>Chavadi Basuyaka Split</h1>
-        <p class="description">Step 1: Select Active Members. Step 2: Parse Bill. Step 3: Split.</p>
+        <h1> चावडी बसुयात का आज ? Split</h1>
+        <p class="description">Step 1: आज कोण आले होते ? Step 2: बिल द्या . Step 3: होऊ दे खर्च .</p>
 
         <div class="member-selection-section">
-            <strong>Step 1: Select Active Members</strong>
+            <strong>Step 1: आज कोण आले होते ?</strong>
             <div class="checkbox-grid" id="masterMemberGrid"></div>
-            <button onclick="lockMembers()" id="lockBtn" style="margin-top: 15px;">Lock Active Members</button>
+            <button onclick="lockMembers()" id="lockBtn" style="margin-top: 15px;">बस एवढेच </button>
         </div>
 
         <div id="mainApp" style="display: none;">
             <div class="upload-section">
                 <input type="file" id="billImage" accept="image/*">
-                <button onclick="parseBill()" style="margin-top: 15px; width: 200px;">Step 2: Parse Bill</button>
+                <button onclick="parseBill()" style="margin-top: 15px; width: 200px;">Step 2: करा split </button>
             </div>
 
             <div class="group-info">
-                <strong>Active Members:</strong> <span id="peopleDisplay"></span>
+                <strong>आजची गँग </strong> <span id="peopleDisplay"></span>
             </div>
 
             <div id="items"></div>
 
             <div style="margin-top: 30px; text-align: center;">
-                <button onclick="calculateSplit()">Calculate Personalized Splits</button>
-                <button onclick="splitEqually()" class="btn-secondary">Split Entire Bill Equally</button>
+                <button onclick="calculateSplit()">प्रत्येकी किती </button>
+                <button onclick="splitEqually()" class="btn-secondary">मरू देत , सगळ्यांना सारखे करू </button>
             </div>
 
             <div id="breakdown"></div>
@@ -254,7 +254,7 @@
             });
         }
 
-        const ALL_PEOPLE = ['Sarang', 'Purvesh', 'Vakil','Vivek P', 'Vinay', 'Vishi', 'Rada', 'Appa', 'Kodi', 'Shakuni 1', 'Shakuni 2', 'Dada', 'Brother', 'Bunty', 'Rassi', 'Ketan', 'Kaushik', 'Gandhar'];
+       const ALL_PEOPLE = ['सारंग ', 'पूर्वेश ', 'वकील ','फडके पाटील ', 'विनय ', 'विशी ', ' डांगे ', 'अप्पा ', 'कोडी ', 'मोठा शकुनी ', 'छोटा शकुनी ', 'दादा ', 'ब्रदर ', 'बंटी ', 'रस्सी ', 'केतन ', 'कौशिक ', 'हबीबी '];
         let activePeople = [];
         let billItems = [];
 
@@ -325,9 +325,9 @@
                     <strong>${item.name}</strong>
                     <div class="price-container">₹<input type="number" step="0.01" class="price-input" value="${item.price.toFixed(2)}" onchange="updatePrice(${i}, this.value)"></div>
                     ${item.isTax ? `<span class="share-label">Auto-split among active members</span>` : 
-                    `<span class="share-label">Shared by:</span><div class="checkbox-grid">
+                    `<span class="share-label">कोण देणार आहे :</span><div class="checkbox-grid">
                         <label class="person-checkbox" style="grid-column: 1/-1; color: var(--primary);">
-                        <input type="checkbox" id="all-${i}" ${isAllSelected ? 'checked' : ''} onchange="toggleSelectAll(${i}, this.checked)">[ Select All Active ]</label>
+                        <input type="checkbox" id="all-${i}" ${isAllSelected ? 'checked' : ''} onchange="toggleSelectAll(${i}, this.checked)">[ सगळे  ]</label>
                         ${activePeople.map(person => `<label class="person-checkbox"><input type="checkbox" ${item.sharedBy.includes(person) ? 'checked' : ''} onchange="toggleShare(${i}, '${person}', this.checked)">${person}</label>`).join('')}
                     </div>`}
                 </div>`;
@@ -363,8 +363,8 @@
         function renderBreakdown(totals) {
             const totalBill = billItems.reduce((sum, i) => sum + i.price, 0);
             const totalTax = billItems.filter(i => i.isTax).reduce((sum, i) => sum + i.price, 0);
-            const html = `<h2>Final Breakdown</h2>
-                <div class="tax-summary-box"><strong>Tax Calculation:</strong> ₹${totalTax.toFixed(2)} (shared equally)</div>
+            const html = `<h2>प्रत्येकी खर्च </h2>
+                <div class="tax-summary-box"><strong>टॅक्स :</strong> ₹${totalTax.toFixed(2)} (सगळ्यांना समान )</div>
                 ${Object.entries(totals).map(([p, amt]) => `<div class="breakdown-row"><span>${p}</span><strong>₹${amt.toFixed(2)}</strong></div>`).join('')}
                 <div class="total-bill">Total: ₹${totalBill.toFixed(2)}</div>`;
             document.getElementById('breakdown').innerHTML = html;
