@@ -19,6 +19,7 @@
             --accent: #2196F3;
             --tax-bg: #e8f5e9;
             --danger: #d32f2f;
+            --whatsapp: #25D366;
         }
 
         body { 
@@ -186,6 +187,14 @@
 
         .btn-secondary { background: var(--accent); margin-left: 10px; }
         .btn-secondary:hover { background: #1976D2; }
+
+        .btn-whatsapp { 
+            background: var(--whatsapp); 
+            margin-top: 20px;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        .btn-whatsapp:hover { background: #128C7E; }
 
         .group-info {
             background: #eee;
@@ -384,6 +393,7 @@
         
         let activePeople = [];
         let billItems = [];
+        let currentTotals = {};
 
         const masterGrid = document.getElementById('masterMemberGrid');
         
@@ -509,6 +519,7 @@
                     item.sharedBy.forEach(p => { if (totals.hasOwnProperty(p)) totals[p] += share; });
                 }
             });
+            currentTotals = totals;
             renderBreakdown(totals);
         }
 
@@ -516,6 +527,7 @@
             const total = billItems.reduce((sum, i) => sum + i.price, 0);
             const perHead = total / activePeople.length;
             const totals = {}; activePeople.forEach(p => totals[p] = perHead);
+            currentTotals = totals;
             renderBreakdown(totals);
         }
 
@@ -525,8 +537,24 @@
             const html = `<h2>प्रत्येकी खर्च </h2>
                 <div class="tax-summary-box"><strong>टॅक्स :</strong> ₹${totalTax.toFixed(2)} (सगळ्यांना समान )</div>
                 ${Object.entries(totals).map(([p, amt]) => `<div class="breakdown-row"><span>${p}</span><strong>₹${amt.toFixed(2)}</strong></div>`).join('')}
-                <div class="total-bill">Total: ₹${totalBill.toFixed(2)}</div>`;
+                <div class="total-bill">Total: ₹${totalBill.toFixed(2)}</div>
+                <button onclick="shareViaWhatsapp()" class="btn-whatsapp">दया पाठवून सगळ्यांना </button>`;
             document.getElementById('breakdown').innerHTML = html;
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function shareViaWhatsapp() {
+            let message = "*चावडी बसुयात का आज? Split*\n\n";
+            const totalBill = billItems.reduce((sum, i) => sum + i.price, 0);
+            
+            Object.entries(currentTotals).forEach(([p, amt]) => {
+                message += `*${p.trim()}* : ₹${amt.toFixed(2)}\n`;
+            });
+            
+            message += `\n*Total Bill : ₹${totalBill.toFixed(2)}*\n\n_Generated via Chavadi Split_`;
+            
+            const encodedMsg = encodeURIComponent(message);
+            window.open(`https://wa.me/?text=${encodedMsg}`, '_blank');
         }
     </script>
 </body>
