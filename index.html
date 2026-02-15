@@ -18,6 +18,7 @@
             --text: #333;
             --accent: #2196F3;
             --tax-bg: #e8f5e9;
+            --danger: #d32f2f;
         }
 
         body { 
@@ -92,6 +93,7 @@
         }
 
         .item { 
+            position: relative;
             border: 1px solid #eee; 
             padding: 20px; 
             border-radius: 10px; 
@@ -109,12 +111,28 @@
             border: 1px solid var(--primary);
         }
 
+        .remove-item-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 24px;
+        }
+
         .item-name-input {
             font-size: 1.1rem;
             font-weight: 600;
             border: none;
             border-bottom: 1px dashed #ccc;
-            width: 100%;
+            width: 90%;
             margin-bottom: 8px;
             font-family: inherit;
             color: inherit;
@@ -174,7 +192,16 @@
             padding: 15px;
             border-radius: 8px;
             margin-bottom: 20px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+        }
+
+        .funny-warning {
+            display: block;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            color: #d32f2f;
+            font-weight: 700;
         }
 
         .share-label { 
@@ -318,10 +345,19 @@
             </div>
 
             <div class="group-info">
-                <strong>आजची गँग </strong> <span id="peopleDisplay"></span>
+                <strong>आजची गँग: </strong> <span id="peopleDisplay"></span>
+                <div class="funny-warning">
+                    टीप:<br>
+                    - तुम्ही ६० ml घेतली किंवा ९० ml किंवा पूर्ण बाटली, दारूचे बिल समान split होणार , मित्र महत्वाचे की दारूचा हिशोब, choice is yours !!<br>
+                    - लिंबू सोड्याचे पैसे आठवणीने वसूल करा, सोडा पिणाऱ्यांना तुमच्या पेक्षा जास्ती मजा आली असणार हे नक्की !
+                </div>
             </div>
 
             <div id="items"></div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="addNewItem()" style="background: #555;">+ अजून काही राहिलंय? (Add Item)</button>
+            </div>
 
             <div style="margin-top: 30px; text-align: center;">
                 <button onclick="calculateSplit()">प्रत्येकी किती </button>
@@ -345,8 +381,7 @@
 
         const REGULARS = ['सारंग ', 'पूर्वेश ', 'वकील ', 'विनय ', 'विशी ', ' डांगे ', 'अप्पा ', 'कोडी ', 'छोटा शकुनी ', 'दादा ', 'ब्रदर '];
         const IRREGULARS = ['मोठा शकुनी ', 'बंटी ', 'रस्सी ', 'केतन ', 'कौशिक ', 'हबीबी ', 'फडके पाटील '];
-        const ALL_PEOPLE = [...REGULARS, ...IRREGULARS];
-
+        
         let activePeople = [];
         let billItems = [];
 
@@ -387,7 +422,6 @@
                 const file = input.files[0];
                 if (!file) { alert('Upload bill first'); return; }
                 
-                // Show Loader
                 loader.style.display = 'flex';
 
                 const canvas = document.getElementById('preprocessCanvas');
@@ -425,7 +459,6 @@
             } catch (e) { 
                 alert('Parsing failed.'); 
             } finally {
-                // Hide Loader
                 loader.style.display = 'none';
             }
         }
@@ -436,6 +469,7 @@
                 const isAllSelected = item.sharedBy.length === activePeople.length;
                 return `
                 <div class="item ${item.isTax ? 'tax-item' : ''}">
+                    <button class="remove-item-btn" onclick="removeItem(${i})">×</button>
                     <input type="text" class="item-name-input" value="${item.name}" onchange="updateName(${i}, this.value)">
                     <div class="price-container">₹<input type="number" step="0.01" class="price-input" value="${item.price.toFixed(2)}" onchange="updatePrice(${i}, this.value)"></div>
                     ${item.isTax ? `<span class="share-label">Auto-split among active members</span>` : 
@@ -446,6 +480,16 @@
                     </div>`}
                 </div>`;
             }).join('');
+        }
+
+        function addNewItem() {
+            billItems.push({ name: 'New Item', price: 0, sharedBy: [], isTax: false });
+            displayItems();
+        }
+
+        function removeItem(index) {
+            billItems.splice(index, 1);
+            displayItems();
         }
 
         function updateName(index, value) { billItems[index].name = value; }
